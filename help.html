@@ -153,12 +153,13 @@
     <li><a href="#tailscale"><span class="n">2</span><span class="t">Tailscale and private networks</span><span class="d">Why a relayed path is slow, and how to get a direct one</span></a></li>
     <li><a href="#tmux"><span class="n">3</span><span class="t">tmux</span><span class="d">Control mode, classic attach, settings worth having on the server</span></a></li>
     <li><a href="#keyboard"><span class="n">4</span><span class="t">Keyboard and input</span><span class="d">The key row, Compose, files, hardware keyboards</span></a></li>
-    <li><a href="#agents"><span class="n">5</span><span class="t">Agents and notifications</span><span class="d">Hear from an agent when it needs you, and answer</span></a></li>
-    <li><a href="#recommended-agent-setup"><span class="n">6</span><span class="t">Recommended agent setup</span><span class="d">Claude Code, Codex and OpenCode, step by step</span></a></li>
-    <li><a href="#agent-skill"><span class="n">7</span><span class="t">Agent skill</span><span class="d">Teach the agent to write for a phone</span></a></li>
-    <li><a href="#trial"><span class="n">8</span><span class="t">Trial and purchase</span><span class="d">14 days free, then one purchase</span></a></li>
-    <li><a href="#troubleshooting"><span class="n">9</span><span class="t">Troubleshooting</span><span class="d">Slow connections, timeouts, colors, traces</span></a></li>
-    <li><a href="#contact"><span class="n">10</span><span class="t">Contact</span><span class="d">Report a bug, ask for a feature, or write to us</span></a></li>
+    <li><a href="#screen"><span class="n">5</span><span class="t">The host's screen</span><span class="d">See and control a host's desktop over VNC.</span></a></li>
+    <li><a href="#agents"><span class="n">6</span><span class="t">Agents and notifications</span><span class="d">Hear from an agent when it needs you, and answer</span></a></li>
+    <li><a href="#recommended-agent-setup"><span class="n">7</span><span class="t">Recommended agent setup</span><span class="d">Claude Code, Codex and OpenCode, step by step</span></a></li>
+    <li><a href="#agent-skill"><span class="n">8</span><span class="t">Agent skill</span><span class="d">Teach the agent to write for a phone</span></a></li>
+    <li><a href="#trial"><span class="n">9</span><span class="t">Trial and purchase</span><span class="d">14 days free, then one purchase</span></a></li>
+    <li><a href="#troubleshooting"><span class="n">10</span><span class="t">Troubleshooting</span><span class="d">Slow connections, timeouts, colors, traces</span></a></li>
+    <li><a href="#contact"><span class="n">11</span><span class="t">Contact</span><span class="d">Report a bug, ask for a feature, or write to us</span></a></li>
   </ol>
 
   <section id="requirements">
@@ -366,6 +367,10 @@
     longer input, with cursor movement and dictation. Send pastes it into the
     terminal as one paste (bracketed when the program asks for it). Drafts
     survive leaving the session.</li>
+    <li><strong>Dictation in the terminal</strong> (1.2). Tap the microphone
+    on the key row and speak, or hold it while you speak. The words show
+    as you say them, and you can cancel before they are typed. Recognition runs on the phone. Choose the language and add
+    your own terms (commands, project names) in Settings › Dictation.</li>
     <li><strong>Files and images.</strong> From Compose, attach a screenshot,
     a photo or a file from Files; it is uploaded to the host and its path
     pasted. Sharing text, an image or a file to Sigmux from another app
@@ -378,6 +383,30 @@
     in the scrollback.</li>
     <li><strong>Chinese and other IMEs</strong> work in the terminal and in
     Compose; composition shows above the cursor and is sent when confirmed.</li>
+  </ul>
+  </section>
+
+  <section id="screen">
+  <h2>The host's screen</h2>
+  <p>From 1.2, Sigmux can show and control a host's desktop over VNC, next
+  to its terminal.</p>
+  <ul class="keys">
+    <li><strong>On the host.</strong> Turn on a VNC server: on a Mac,
+    System Settings › General › Sharing › Screen Sharing, with “VNC viewers
+    may control screen with password” in its options; on Linux, any VNC
+    server (TigerVNC, x11vnc, wayvnc).</li>
+    <li><strong>In Sigmux.</strong> Edit the host › Screen: turn it on,
+    choose how to sign in (a Mac account, or a VNC password) and how to
+    connect. <em>Directly</em> reaches the VNC port over your network;
+    <em>Through SSH</em> carries it inside your SSH connection, which
+    encrypts it and needs no other port open. The port is 5900 unless your
+    server uses another.</li>
+    <li><strong>Opening it.</strong> Long-press the host and choose Open
+    screen, or use the screen button in a session's header.</li>
+    <li><strong>If it does not connect.</strong> Through SSH needs the SSH
+    server to allow forwarding to that port. A Mac asks for the account's
+    password or the VNC password you set in Screen Sharing, not your Apple
+    Account's.</li>
   </ul>
   </section>
 
@@ -669,12 +698,13 @@ printf '%s' 'Tests passed' | ~/.local/bin/sigmux-notify --message -</code></pre>
   <a href="#tailscale">2:tailscale</a>
   <a href="#tmux">3:tmux</a>
   <a href="#keyboard">4:keyboard</a>
-  <a href="#agents">5:agents</a>
-  <a href="#recommended-agent-setup">6:setup</a>
-  <a href="#agent-skill">7:skill</a>
-  <a href="#trial">8:trial</a>
-  <a href="#troubleshooting">9:fixes</a>
-  <a href="#contact">10:contact</a>
+  <a href="#screen">5:screen</a>
+  <a href="#agents">6:agents</a>
+  <a href="#recommended-agent-setup">7:setup</a>
+  <a href="#agent-skill">8:skill</a>
+  <a href="#trial">9:trial</a>
+  <a href="#troubleshooting">10:fixes</a>
+  <a href="#contact">11:contact</a>
   <span class="right"><a href="./">home</a><a href="privacy.html">privacy</a><a href="https://apps.apple.com/app/sigmux/id6769982547">App Store</a></span>
 </nav>
 
