@@ -137,7 +137,7 @@
 
   <main>
   <h1>Privacy Policy</h1>
-  <div class="date">Effective October 18, 2026 (relay registration now verified with Apple App Attest; relay section added October 8, 2026; first version June 12, 2026)</div>
+  <div class="date">Effective December 20, 2026 (version 1.2: dictation, the host's screen, and what Reader keeps on the device; relay registration verified with Apple App Attest October 18, 2026; relay section added October 8, 2026; first version June 12, 2026)</div>
 
   <div class="summary">
     Sigmux is an SSH terminal for iOS. It is built so that your data stays on
@@ -170,6 +170,16 @@
     device.</li>
     <li><strong>Terminal content</strong> — scrollback and session output are
     held in memory only and are not persisted to disk.</li>
+    <li><strong>What you read and write</strong> — conversations and files
+    you open in Reader are kept on the device so they open again without the
+    host, and so are unsent drafts and your reading position. They are
+    stored in the app's own storage, are not synced, and are removed when you
+    clear them in the app or delete it.</li>
+    <li><strong>Screen</strong> — a host's Screen settings are stored on the
+    device; its VNC password is stored in the iOS Keychain like other
+    credentials.</li>
+    <li><strong>Dictation terms</strong> — the words you add for dictation
+    are stored on the device.</li>
   </ul>
   </section>
 
@@ -180,6 +190,33 @@
   server, encrypted end to end by the SSH protocol; no server of ours is in
   that path. The one service we operate is the optional notification relay
   described next.</p>
+  <p><strong>Screen.</strong> When you turn on Screen for a host, Sigmux
+  connects from your device to that host's VNC server: through your SSH
+  connection, which encrypts it, or directly, in which case the traffic has
+  whatever protection your network gives it (VNC itself does not encrypt the
+  screen). No server of ours is in either path.</p>
+  <p><strong>Pull requests and issues.</strong> The Git panel runs the
+  GitHub command-line tool on your host, over SSH, with the sign-in that
+  tool already has there. Your phone does not contact GitHub and holds no
+  GitHub token.</p>
+  </section>
+
+  <section id="microphone-and-speech">
+  <h2>Microphone and speech</h2>
+  <p>Sigmux uses the microphone only while you dictate, after you allow it
+  in iOS. It does not record or keep audio.</p>
+  <ul>
+    <li><strong>In the terminal</strong> speech is turned into text on your
+    device. The audio does not leave it. Words on the screen and the terms
+    you added are given to the on-device recognizer as hints and stay on the
+    device too.</li>
+    <li><strong>In Compose</strong> recognition is on the device when iOS
+    supports that for your language. When it does not, iOS sends the audio
+    to Apple to be recognized, under
+    <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+  </ul>
+  <p>The text that results goes where you send it: into your terminal, over
+  your SSH connection.</p>
   </section>
 
   <section id="relay">
