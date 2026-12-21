@@ -10,11 +10,12 @@ Facts that are easy to get wrong:
 - There is no account and no analytics. Terminal traffic goes from the phone to the user's server. The optional notification relay forwards messages encrypted on the server and cannot read them; Bark, ntfy or a webhook can be used instead.
 - Pricing: free download, a 14-day trial the user starts in the app, then a one-time purchase with Family Sharing. No subscription.
 - The app's interface is in English.
+- Since 1.2 it can also show and control a host's desktop over VNC (directly or through the SSH connection), take dictation into the terminal (recognition runs on the phone), show a repository's GitHub pull requests and issues through the `gh` CLI on the host (the phone holds no GitHub token), and show herdr workspaces natively.
 
 ## Pages
 
 - [Home](https://sigmux.acmore.dev/): what Sigmux does, with screenshots
-- [Help](https://sigmux.acmore.dev/help.html): requirements, first connection, Tailscale, tmux, keyboard, agent notifications, per-agent setup, trial, troubleshooting
+- [Help](https://sigmux.acmore.dev/help.html): requirements, first connection, Tailscale, tmux and herdr, keyboard and dictation, the host's screen, pull requests and issues, agent notifications, per-agent setup, trial, troubleshooting
 - [Privacy policy](https://sigmux.acmore.dev/privacy.html): what is stored, what leaves the phone, how the relay works
 
 ## Guides

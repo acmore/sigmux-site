@@ -151,15 +151,16 @@
     <li><a href="#requirements"><span class="n">0</span><span class="t">Requirements</span><span class="d">What the phone and the server need</span></a></li>
     <li><a href="#first-connection"><span class="n">1</span><span class="t">First connection</span><span class="d">Add a host, sign in, accept the host key</span></a></li>
     <li><a href="#tailscale"><span class="n">2</span><span class="t">Tailscale and private networks</span><span class="d">Why a relayed path is slow, and how to get a direct one</span></a></li>
-    <li><a href="#tmux"><span class="n">3</span><span class="t">tmux</span><span class="d">Control mode, classic attach, settings worth having on the server</span></a></li>
+    <li><a href="#tmux"><span class="n">3</span><span class="t">tmux</span><span class="d">Control mode, classic attach, herdr, settings worth having on the server</span></a></li>
     <li><a href="#keyboard"><span class="n">4</span><span class="t">Keyboard and input</span><span class="d">The key row, Compose, files, hardware keyboards</span></a></li>
     <li><a href="#screen"><span class="n">5</span><span class="t">The host's screen</span><span class="d">See and control a host's desktop over VNC.</span></a></li>
-    <li><a href="#agents"><span class="n">6</span><span class="t">Agents and notifications</span><span class="d">Hear from an agent when it needs you, and answer</span></a></li>
-    <li><a href="#recommended-agent-setup"><span class="n">7</span><span class="t">Recommended agent setup</span><span class="d">Claude Code, Codex and OpenCode, step by step</span></a></li>
-    <li><a href="#agent-skill"><span class="n">8</span><span class="t">Agent skill</span><span class="d">Teach the agent to write for a phone</span></a></li>
-    <li><a href="#trial"><span class="n">9</span><span class="t">Trial and purchase</span><span class="d">14 days free, then one purchase</span></a></li>
-    <li><a href="#troubleshooting"><span class="n">10</span><span class="t">Troubleshooting</span><span class="d">Slow connections, timeouts, colors, traces</span></a></li>
-    <li><a href="#contact"><span class="n">11</span><span class="t">Contact</span><span class="d">Report a bug, ask for a feature, or write to us</span></a></li>
+    <li><a href="#git"><span class="n">6</span><span class="t">Pull requests and issues</span><span class="d">Read diffs and review from the phone</span></a></li>
+    <li><a href="#agents"><span class="n">7</span><span class="t">Agents and notifications</span><span class="d">Hear from an agent when it needs you, and answer</span></a></li>
+    <li><a href="#recommended-agent-setup"><span class="n">8</span><span class="t">Recommended agent setup</span><span class="d">Claude Code, Codex and OpenCode, step by step</span></a></li>
+    <li><a href="#agent-skill"><span class="n">9</span><span class="t">Agent skill</span><span class="d">Teach the agent to write for a phone</span></a></li>
+    <li><a href="#trial"><span class="n">10</span><span class="t">Trial and purchase</span><span class="d">14 days free, then one purchase</span></a></li>
+    <li><a href="#troubleshooting"><span class="n">11</span><span class="t">Troubleshooting</span><span class="d">Slow connections, timeouts, colors, traces</span></a></li>
+    <li><a href="#contact"><span class="n">12</span><span class="t">Contact</span><span class="d">Report a bug, ask for a feature, or write to us</span></a></li>
   </ol>
 
   <section id="requirements">
@@ -324,6 +325,15 @@
     </div>
   </details>
   <details>
+    <summary>herdr</summary>
+    <div class="inside">
+  <p>From 1.2, a host that runs herdr opens with herdr's own workspaces,
+  tabs and panes in the palette, the way tmux windows are shown. Switching,
+  splitting and closing go through herdr, and an agent's status shows on its
+  tab.</p>
+    </div>
+  </details>
+  <details>
     <summary>Server-side settings worth having</summary>
     <div class="inside">
   <ul>
@@ -407,6 +417,24 @@
     server to allow forwarding to that port. A Mac asks for the account's
     password or the VNC password you set in Screen Sharing, not your Apple
     Account's.</li>
+  </ul>
+  </section>
+
+  <section id="git">
+  <h2>Pull requests and issues</h2>
+  <p>From 1.2, the Git panel shows the pull requests and issues of the
+  repository the terminal is in, on GitHub or GitHub Enterprise Server.</p>
+  <ul class="keys">
+    <li><strong>On the host.</strong> Install the GitHub CLI (<code>gh</code>)
+    and sign in there with <code>gh auth login</code> (add
+    <code>--hostname</code> for an Enterprise server). Sigmux runs it over
+    SSH; your phone never holds a GitHub token.</li>
+    <li><strong>Opening it.</strong> Git in the palette's tools, or the Git
+    key if you add it to the key row (Settings › Toolbar › Custom keys).</li>
+    <li><strong>What you can do.</strong> Read a pull request's files and
+    diffs, leave a review, merge, close or mark it ready, and hand review
+    comments to the agent in your session to work on. Issues can be read and
+    opened from the same panel.</li>
   </ul>
   </section>
 
