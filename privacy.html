@@ -180,6 +180,17 @@
     credentials.</li>
     <li><strong>Dictation terms</strong> — the words you add for dictation
     are stored on the device.</li>
+    <li><strong>Diagnostics</strong> — crash and hang reports that iOS hands
+    the app (MetricKit) are written to the app's Documents folder on your
+    device, the 20 most recent. TestFlight builds also have trace switches
+    in Settings, all off unless you turn one on; App Store builds have none.
+    A trace is a file in the same folder that records what the app did and
+    when: host names and addresses, timings, and the names of keys, but not
+    the text you type or what the terminal shows. The dictation trace is
+    the exception and has its own switch: it records the words you dictate,
+    and, under a further switch, the audio. None of these files is sent to
+    us. They leave the device only when you share one yourself, from the
+    Files app or by uploading it to a host of your own.</li>
   </ul>
   </section>
 
