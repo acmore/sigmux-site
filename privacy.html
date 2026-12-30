@@ -137,7 +137,7 @@
 
   <main>
   <h1>Privacy Policy</h1>
-  <div class="date">Effective December 20, 2026 (version 1.2: dictation, the host's screen, and what Reader keeps on the device; relay registration verified with Apple App Attest October 18, 2026; relay section added October 8, 2026; first version June 12, 2026)</div>
+  <div class="date">Effective December 30, 2026 (a section for the European Economic Area, the United Kingdom and Switzerland; what Cloudflare records about relay requests stated in full; version 1.2, December 20, 2026: dictation, the host's screen, and what Reader keeps on the device; relay registration verified with Apple App Attest October 18, 2026; relay section added October 8, 2026; first version June 12, 2026)</div>
 
   <div class="summary">
     Sigmux is an SSH terminal for iOS. It is built so that your data stays on
@@ -274,8 +274,13 @@
   than queued.</p>
 
   <p><strong>Where.</strong> The Worker and the database run on Cloudflare's
-  network. Logs on Cloudflare are the Worker's own error output only; the
-  relay does not log request contents.</p>
+  network. The relay's own code writes one thing to its logs: the name of an
+  error when a request fails. Cloudflare additionally records about one
+  request in a hundred for fault-finding: the time, the address it came from,
+  the route (which contains the device or key identifier), request headers
+  with credentials blanked out by Cloudflare, and the result. Never the body,
+  so never an envelope, a push token or a secret. Cloudflare deletes these
+  records after at most seven days.</p>
 
   <p><strong>How long.</strong> Rows stay until you remove them. A push token
   Apple reports as no longer valid is cleared from the row at once; the row
@@ -324,6 +329,109 @@
   We use this information solely to diagnose and fix bugs.</p>
   </section>
 
+  <section id="europe">
+  <h2>If you are in the European Economic Area, the United Kingdom or Switzerland</h2>
+  <p>The GDPR, and the UK and Swiss laws modelled on it, give you rights over
+  personal data about you. This section says how they apply to Sigmux. Most
+  of what Sigmux handles (your hosts, keys, passwords and terminal output)
+  stays on your device and never reaches us, so we do not process it at
+  all.</p>
+
+  <p><strong>Who is responsible.</strong> Sigmux is made and sold by an
+  individual developer, the seller named on Sigmux's App Store page, who is
+  the controller of the data described here. Contact:
+  <a href="mailto:sigmux@acmore.dev">sigmux@acmore.dev</a>. There is no data
+  protection officer; the law does not require one for processing of this
+  kind.</p>
+
+  <p><strong>What we process, why, and on what legal basis.</strong></p>
+  <ul>
+    <li><strong>The relay's rows for your phone</strong> (see
+    <a href="#relay">Notifications and the Sigmux relay</a>: a device
+    identifier, a hashed secret, Apple's push token, one row per server you
+    set up, rate-limit counters). They identify a phone, not a person: we
+    hold no name, e-mail address or account beside them. We use them to
+    deliver the notifications you turned on. Legal basis: performing our
+    agreement with you, that is, providing a feature you asked for
+    (Article 6(1)(b) GDPR). The counters and limits protect the relay from
+    abuse and overload: our legitimate interest in keeping it working for
+    everyone (Article 6(1)(f)).</li>
+    <li><strong>Network addresses.</strong> When your phone or your server
+    calls the relay, Cloudflare sees the IP address the call comes from,
+    uses it to carry the request and to limit how many requests one address
+    may make, and records it for about one request in a hundred as described
+    under "Where" above. The relay's database does not store it. Legal
+    basis: our legitimate interest in running and securing the relay
+    (Article 6(1)(f)).</li>
+    <li><strong>Mail you send us.</strong> If you write to the contact
+    address, we receive your address and what you wrote, and use them to
+    answer you. Legal basis: our legitimate interest in answering questions
+    and fixing faults (Article 6(1)(f)), or steps you ask for before buying
+    (Article 6(1)(b)).</li>
+    <li><strong>Beta builds.</strong> What Apple shares from TestFlight is
+    described under <a href="#beta-builds-testflight">Beta builds</a>. Legal
+    basis: our legitimate interest in fixing faults before release
+    (Article 6(1)(f)).</li>
+  </ul>
+  <p>We do not process special categories of data, build profiles, or make
+  automated decisions about you. Nothing is sold, and nothing is used for
+  advertising.</p>
+
+  <p><strong>Purchases.</strong> Buying Sigmux is a transaction between you
+  and Apple. We never see your name, payment details or Apple Account;
+  Sigmux on your device only learns from Apple whether a purchase or trial is
+  in force. Apple's privacy policy covers that data.</p>
+
+  <p><strong>Who else handles the data.</strong></p>
+  <ul>
+    <li>Cloudflare, Inc. runs the relay and its database for us, as our
+    processor, and carries mail sent to the contact address.</li>
+    <li>Apple delivers the notifications: the relay hands Apple the push
+    token and the encrypted envelope. Apple acts on its own
+    responsibility.</li>
+    <li>Google provides the mailbox in which mail to the contact address is
+    read.</li>
+  </ul>
+  <p>These companies may process data in the United States and other
+  countries outside Europe. Where they do, the transfer rests on the EU–US
+  Data Privacy Framework (and its UK and Swiss extensions) where the company
+  is certified under it, and otherwise on the European Commission's standard
+  contractual clauses in their terms.</p>
+
+  <p><strong>How long.</strong></p>
+  <ul>
+    <li>Relay rows: until you remove them, as described under "How to stop
+    it"; a push token Apple reports as invalid is cleared at once.</li>
+    <li>Cloudflare's sampled request records: at most seven days.</li>
+    <li>Mail: for as long as it takes to answer you and to keep track of
+    what was reported; ask, and we delete it.</li>
+  </ul>
+
+  <p><strong>Do you have to provide this data?</strong> No. The relay is
+  optional; without it, Sigmux works in full except for notifications
+  through our relay, and you can use Bark, ntfy or a webhook instead.</p>
+
+  <p><strong>Your rights.</strong> You may ask for access to the data we hold
+  about you, for its correction or deletion, for its processing to be
+  restricted, and for a copy in a portable form; and you may object to
+  processing that rests on our legitimate interest.</p>
+  <ul>
+    <li>Deletion needs no request: <strong>Forget this phone on the
+    relay</strong> in Settings → Agents deletes every relay row for your
+    phone at once.</li>
+    <li>For anything else, write to
+    <a href="mailto:sigmux@acmore.dev">sigmux@acmore.dev</a>. We answer
+    within one month.</li>
+    <li>Because the relay holds no name or address, we usually cannot tell
+    which rows are yours from a message alone. We may ask you for something
+    that links you to them (Article 11 GDPR), such as the time you installed
+    Sigmux and set up notifications; if we cannot find the rows, we tell you
+    so.</li>
+  </ul>
+  <p>You may also complain to the data protection authority of the country
+  where you live or work, or where you think the law was broken.</p>
+  </section>
+
   <section id="changes-to-this-policy">
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the updated version will be published at this URL
@@ -347,8 +455,9 @@
   <a href="#relay">3:relay</a>
   <a href="#face-id-and-touch-id">4:face-id</a>
   <a href="#beta-builds-testflight">5:beta</a>
-  <a href="#changes-to-this-policy">6:changes</a>
-  <a href="#contact">7:contact</a>
+  <a href="#europe">6:europe</a>
+  <a href="#changes-to-this-policy">7:changes</a>
+  <a href="#contact">8:contact</a>
   <span class="right"><a href="./">home</a><a href="help.html">help</a><a href="https://apps.apple.com/app/sigmux/id6769982547">App Store</a></span>
 </nav>
 
