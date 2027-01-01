@@ -343,6 +343,14 @@
       <pre><code>set -as terminal-features ',xterm-256color:sync'</code></pre></li>
     <li>If your prompt shows up twice in the scrollback after a resize, add:
       <pre><code>set -g scroll-on-clear off</code></pre></li>
+    <li>Let sshd notice a phone that vanished. When the network drops or
+    the app is ended, the server is not told: the old SSH session and its
+    tmux client stay for hours. Sigmux removes the client it left behind the
+    next time it connects; with keepalives the server clears it by itself
+    in about 90 seconds (sshd sends none by default). In
+    <code>/etc/ssh/sshd_config</code>, then restart sshd:
+      <pre><code>ClientAliveInterval 30
+ClientAliveCountMax 3</code></pre></li>
   </ul>
     </div>
   </details>
